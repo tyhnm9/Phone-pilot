@@ -1,1 +1,18 @@
-rootProject.name="Phone Pilot" 
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "PhonePilot"
+include(":app")
