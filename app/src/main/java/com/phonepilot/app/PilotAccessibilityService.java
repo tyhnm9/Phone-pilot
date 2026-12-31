@@ -6,7 +6,23 @@ import android.graphics.Path;
 import android.view.accessibility.AccessibilityEvent;
 
 public class PilotAccessibilityService extends AccessibilityService {
+    private static PilotAccessibilityService instance;
 
+    public static PilotAccessibilityService getInstance() {
+        return instance;
+    }
+
+    @Override
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        instance = this;
+    }
+
+    @Override
+    public void onDestroy() {
+        instance = null;
+        super.onDestroy();
+    }
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
     }
