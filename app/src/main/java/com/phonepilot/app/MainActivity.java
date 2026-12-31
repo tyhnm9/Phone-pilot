@@ -52,7 +52,29 @@ public class MainActivity extends Activity {
                     Toast.LENGTH_SHORT).show();
             }
         });
+        Button target = new Button(this);
+        target.setText("Tap count: 0");
 
+        final int[] tapCount = {0};
+
+        target.setOnClickListener(v -> {
+            tapCount[0]++;
+            target.setText("Tap count: " + tapCount[0]);
+        });
+
+        Button testTap = new Button(this);
+        testTap.setText("Test Tap");
+
+        testTap.setOnClickListener(v -> {
+            if (!controller.tap(target)) {
+                Toast.makeText(this,
+                    "Tap unavailable",
+                    Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        layout.addView(testTap, 2);
+        layout.addView(target, 3);
         setContentView(layout);
     }
 }
