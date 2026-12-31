@@ -43,24 +43,12 @@ public class MainActivity extends Activity {
         layout.addView(scroll, new LinearLayout.LayoutParams(
             -1, 0, 1));
 
+        ActionController controller = new ActionController();
+
         button.setOnClickListener(v -> {
-            PilotAccessibilityService service =
-                PilotAccessibilityService.getInstance();
-
-            if (service != null) {
-                int[] location = new int[2];
-                scroll.getLocationOnScreen(location);
-
-                float x = location[0] + scroll.getWidth() / 2f;
-                float y = location[1];
-
-                service.swipe(
-                    x, y + scroll.getHeight() * 0.8f,
-                    x, y + scroll.getHeight() * 0.2f
-                );
-            } else {
+            if (!controller.scrollUp(scroll)) {
                 Toast.makeText(this,
-                    "Accessibility service is not enabled",
+                    "Action unavailable",
                     Toast.LENGTH_SHORT).show();
             }
         });
