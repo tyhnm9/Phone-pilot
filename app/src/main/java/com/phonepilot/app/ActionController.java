@@ -3,6 +3,28 @@ package com.phonepilot.app;
 import android.view.View;
 
 public class ActionController {
+        private boolean armed = false;
+
+    public void start() {
+        armed = true;
+    }
+
+    public void stop() {
+        armed = false;
+    }
+
+    public boolean isArmed() {
+        return armed;
+    }
+
+    private boolean consumeAction() {
+        if (!armed) {
+            return false;
+        }
+
+        armed = false;
+        return true;
+    }
     public boolean tap(View target) {
         PilotAccessibilityService service =
             PilotAccessibilityService.getInstance();
@@ -14,7 +36,9 @@ public class ActionController {
                 || target.getHeight() <= 0) {
             return false;
         }
-
+        if (!consumeAction()) {
+            return false;
+        }
         int[] location = new int[2];
         target.getLocationOnScreen(location);
 
@@ -42,7 +66,9 @@ public class ActionController {
                 || area.getHeight() <= 0) {
             return false;
         }
-
+        if (!consumeAction()) {
+            return false;
+        }
         int[] location = new int[2];
         area.getLocationOnScreen(location);
 
